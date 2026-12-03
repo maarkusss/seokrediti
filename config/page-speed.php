@@ -44,6 +44,8 @@ return [
         '*.iso',
         '*.m4v',
         'admincp*',
+        'telescope*',
+        'log-viewer*',
         '*/admincp*',
         'go/*',
         '*/go/*',

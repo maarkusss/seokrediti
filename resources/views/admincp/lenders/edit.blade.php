@@ -37,7 +37,7 @@
                 <div class="w-full p-6 bg-white rounded border border-slate-200/80 shadow-xs">
                     <form method="POST" enctype="multipart/form-data">
                         @csrf
-                        <button type="submit" name="action" value="save" class="hidden" aria-hidden="true"></button>
+                        <button type="submit" name="action" value="save" class="hidden raw-btn" aria-hidden="true" tabindex="-1"></button>
                         <div id="editor"
                             data-image-browse-url="{{ env('APP_URL') . '/' . explode('-', app()->getlocale())[0] . '/admincp/images/' }}">
                         </div>

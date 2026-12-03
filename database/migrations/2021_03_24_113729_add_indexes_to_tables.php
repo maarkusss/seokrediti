@@ -16,8 +16,7 @@ class AddIndexesToTables extends Migration
     private function addIndexes($table, $table_name, $indexes)
     {
         // Get the DB connection and get the current indexes in the table
-        $sm = Schema::getConnection()->getDoctrineSchemaManager();
-        $existing_indexes = $sm->listTableIndexes($table_name);
+        $existing_indexes = array_flip(array_column(Schema::getIndexes($table_name), 'name'));
         // Iterate over the indexes array and see if the values are not
         // already in use, if not, add them
         foreach ($indexes as $index) {
@@ -107,10 +106,9 @@ class AddIndexesToTables extends Migration
             'visitors' => ['ip', 'created_at', 'updated_at'],
         ];
 
-        $sm = Schema::getConnection()->getDoctrineSchemaManager();
 
         foreach ($tables as $tableName => $indexes) {
-            $existing = $sm->listTableIndexes($tableName);
+            $existing = array_flip(array_column(Schema::getIndexes($tableName), 'name'));
             Schema::table($tableName, function (Blueprint $table) use ($tableName, $indexes, $existing) {
                 foreach ($indexes as $index) {
                     $prefixedName = $tableName . '_' . $index . '_index';

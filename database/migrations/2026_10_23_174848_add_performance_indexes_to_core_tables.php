@@ -10,8 +10,7 @@ return new class extends Migration {
      */
     private function addIndexIfMissing(string $tableName, array $columns, ?string $indexName = null): void
     {
-        $sm = Schema::getConnection()->getDoctrineSchemaManager();
-        $existingIndexes = $sm->listTableIndexes($tableName);
+        $existingIndexes = array_flip(array_column(Schema::getIndexes($tableName), 'name'));
 
         $name = $indexName ?? $tableName . '_' . implode('_', $columns) . '_index';
 
@@ -27,8 +26,7 @@ return new class extends Migration {
      */
     private function dropIndexIfExists(string $tableName, string $indexName): void
     {
-        $sm = Schema::getConnection()->getDoctrineSchemaManager();
-        $existingIndexes = $sm->listTableIndexes($tableName);
+        $existingIndexes = array_flip(array_column(Schema::getIndexes($tableName), 'name'));
 
         if (array_key_exists($indexName, $existingIndexes)) {
             Schema::table($tableName, function (Blueprint $table) use ($indexName) {

@@ -8,7 +8,9 @@ window.flatpickr = flatpickr;
 // Auto-initialize chart on pages like dashboard where window.options is defined
 function initDashboardChart() {
     const chartEl = document.querySelector("#chart");
-    if (chartEl && typeof window.options !== "undefined" && !chartEl.hasChildNodes()) {
+    if (chartEl && typeof window.options !== "undefined" && !chartEl.dataset.apexRendered) {
+        chartEl.dataset.apexRendered = "true";
+        chartEl.innerHTML = "";
         const chart = new ApexCharts(chartEl, window.options);
         chart.render();
     }

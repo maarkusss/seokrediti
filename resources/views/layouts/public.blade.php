@@ -15,7 +15,7 @@
 
     $ogImage = trim($__env->yieldContent('og_image'));
     if ($ogImage === '') {
-        $ogImage = asset(ltrim((string) config('brand.og_image', '/images/brand/og-cover.svg'), '/'));
+        $ogImage = asset(ltrim((string) config('brand.og_image', '/images/brand/og-cover.png'), '/'));
     }
 
     $robotsDirective = trim($__env->yieldContent('robots'));

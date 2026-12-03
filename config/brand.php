@@ -27,7 +27,7 @@ return [
     'show_name_with_logo' => env('BRAND_SHOW_NAME_WITH_LOGO', false),
 
     // Noklusējuma OpenGraph / sociālo tīklu priekšskatījuma attēls
-    'og_image' => env('BRAND_OG_IMAGE', '/images/brand/og-cover.svg'),
+    'og_image' => env('BRAND_OG_IMAGE', '/images/brand/og-cover.png'),
 
     // Kontaktinformācija (lietota kājenē, kontaktu lapā un Schema.org strukturētajos datos)
     'email' => env('BRAND_EMAIL', 'info@credito.lv'),

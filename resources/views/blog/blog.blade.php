@@ -29,7 +29,7 @@
             '@type' => 'BlogPosting',
             'headline' => clean_legacy_brand($blogPost->name),
             'description' => $postDescription,
-            'image' => $blogPost->image ? url($blogPost->image) : asset('images/brand/og-cover.svg'),
+            'image' => $blogPost->image ? url($blogPost->image) : asset('images/brand/og-cover.png'),
             'mainEntityOfPage' => [
                 '@type' => 'WebPage',
                 '@id' => url()->current(),

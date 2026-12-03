@@ -385,8 +385,6 @@
                     show: false
                 },
                 height: 350,
-                maintainAspectRatio: false,
-                responsive: true,
             },
             colors: ['#10b981', '#2563eb', '#8b5cf6'],
             fill: {

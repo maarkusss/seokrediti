@@ -144,9 +144,9 @@
             {{-- Active Filter Notice --}}
             <div x-cloak x-show="activeFilter" class="mb-4 px-4 py-2.5 bg-paper-light border border-ink flex flex-wrap items-center justify-between gap-2 text-xs text-ink">
                 <span>
-                    Atlasīti <strong x-text="visibleCount" class="num"></strong> no {{ count($lenders) }} aizdevējiem
+                    Atlasīti <strong x-text="visibleCount" class="num">{{ count($lenders) }}</strong> no {{ count($lenders) }} aizdevējiem
                     <template x-if="amount > 0">
-                        <span>· summa <strong x-text="amount + ' €'" class="num"></strong>, termiņš <strong x-text="months + ' mēn.'" class="num"></strong></span>
+                        <span>· summa <strong x-text="amount + ' €'" class="num">0 €</strong>, termiņš <strong x-text="months + ' mēn.'" class="num">12 mēn.</strong></span>
                     </template>
                 </span>
                 <button type="button" @click="resetFilters()" class="link-more text-xs cursor-pointer">
